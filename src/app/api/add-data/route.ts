@@ -1,3 +1,4 @@
+import AddData from "@/app/api-helper/AddData";
 import CheckBody from "@/app/api-helper/CheckBody";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -8,6 +9,8 @@ export async function POST(request: NextRequest) {
         console.log(body);
 
         CheckBody(body);
+
+        await AddData(body.city1, body.city2, body.yearDifference);
 
         return NextResponse.json({ message: "ok" });
     }
