@@ -75,6 +75,8 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
             if (res.status != 201) {
                 throw await res.json();
             }
+
+            closeAddDataDialog();
         }
         catch (error) {
             console.log(error);
@@ -82,7 +84,6 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
         }
 
         setSaving(false);
-        closeAddDataDialog();
     }
 
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
