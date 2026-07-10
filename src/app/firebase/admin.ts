@@ -1,9 +1,9 @@
-import { cert, initializeApp } from "firebase-admin/app";
+import { cert, getApp, getApps, initializeApp } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
 
 let app;
 
-if (!app) {
+if (getApps().length === 0) {
     app = initializeApp({
         credential: cert({
             projectId: process.env.FIREBASE_PROJECT_ID,
@@ -11,6 +11,9 @@ if (!app) {
             privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
         })
     });
+}
+else {
+    app = getApp();
 }
 
 const db: Firestore = getFirestore(app);

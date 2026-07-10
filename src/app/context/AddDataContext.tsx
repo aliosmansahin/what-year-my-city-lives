@@ -16,6 +16,8 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
     const [selectedCity1, setSelectedCity1] = useState<string | null>(null);
     const [selectedCity2, setSelectedCity2] = useState<string | null>(null);
     const [yearDifference, setYearDifference] = useState(10);
+    const [saving, setSaving] = useState<boolean>(false);
+    const [error, setError] = useState<boolean>(false);
 
     const openAddDataDialog = () => {
         setShowDialog(true);
@@ -62,10 +64,25 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
     }
 
     const sendData = async () => {
-        await fetch("/api/add-data", {
-            method: "POST",
-            body: JSON.stringify({ city1: selectedCity1, city2: selectedCity2, yearDifference })
-        });
+        try {
+            setSaving(true);
+            setError(false);
+            const res = await fetch("/api/add-data", {
+                method: "POST",
+                body: JSON.stringify({ city1: selectedCity1, city2: selectedCity2, yearDifference })
+            });
+
+            if (res.status != 200) {
+                throw await res.json();
+            }
+        }
+        catch (error) {
+            console.log(error);
+            setError(true);
+        }
+
+        setSaving(false);
+        closeAddDataDialog();
     }
 
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
@@ -115,8 +132,9 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                             <p className={`text-center ${checkSendable() ? "" : "italic"}`}>{generateExampleSentence()}</p>
                         </div>
                     </section>
-                    <section className="grow flex justify-center items-center">
-                        <button disabled={!checkSendable()} onClick={() => sendData()} className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default">Add Data</button>
+                    <section className="grow flex flex-col">
+                        <button disabled={!checkSendable() || saving} onClick={() => sendData()} className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default">{saving ? "Saving" : "Add Data"}</button>
+                        {error && <div className="text-red-400 text-center mb-1">Save Failed</div>}
                     </section>
                 </div>
             </div>
