@@ -12,6 +12,8 @@ const AddDataContext = createContext<AddDataContextType | null>(null);
 
 export function AddDataProvider({ children }: { children: ReactNode }) {
     const [showDialog, setShowDialog] = useState<boolean>(true);
+    const [selectedCity1, setSelectedCity1] = useState<string | null>(null);
+    const [selectedCity2, setSelectedCity2] = useState<string | null>(null);
 
     const openAddDataDialog = () => {
         setShowDialog(true);
@@ -20,6 +22,12 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
     const closeAddDataDialog = () => {
         setShowDialog(false);
     }
+
+    const swapCities = () => {
+
+    }
+
+    console.log(selectedCity1, selectedCity2);
 
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
         {children}
@@ -45,17 +53,17 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                         <div className="flex grow gap-3 mt-3">
                             <div className="grow flex flex-col items-center">
                                 <span className="mb-3">City 1</span>
-                                <CitySelector id="city1" />
+                                <CitySelector id="city1" onCitySelection={(newCity) => setSelectedCity1(newCity)} />
                             </div>
                             <div className="border-r border-gray-800"></div>
                             <div className="grow flex flex-col items-center">
                                 <span className="mb-3">City 2</span>
-                                <CitySelector id="city2" />
+                                <CitySelector id="city2" onCitySelection={(newCity) => setSelectedCity2(newCity)} />
                             </div>
                         </div>
                         <div className="border-b border-gray-800"></div>
                         <div className="p-1 flex justify-center items-center">
-                            <button className="bg-blue-500 px-3 py-1 rounded-md hover:bg-blue-700 hover:cursor-pointer duration-300">Swap Cities</button>
+                            <button className="bg-blue-500 px-3 py-1 rounded-md hover:bg-blue-700 hover:cursor-pointer duration-300" onClick={() => swapCities()}>Swap Cities</button>
                         </div>
                         <div className="border-b border-gray-800"></div>
                         <div className="p-1">
