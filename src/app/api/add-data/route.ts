@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
 
         await AddData(body.city1, body.city2, body.yearDifference);
 
-        return NextResponse.json({ message: "ok" });
+        return NextResponse.json({ message: "ok" }, { status: 201 });
     }
     catch (error) {
         console.error(error);

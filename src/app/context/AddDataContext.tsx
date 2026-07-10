@@ -72,7 +72,7 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                 body: JSON.stringify({ city1: selectedCity1, city2: selectedCity2, yearDifference })
             });
 
-            if (res.status != 200) {
+            if (res.status != 201) {
                 throw await res.json();
             }
         }
