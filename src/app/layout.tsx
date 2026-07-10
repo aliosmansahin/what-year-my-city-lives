@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Container from "./components/Container";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +19,13 @@ export default function RootLayout({
       lang="en"
       className={`h-full antialiased`}
     >
-      <body className="">{children}</body>
+      <body className="">
+        <Header />
+        <Container>
+          {children}
+        </Container>
+        <Footer />
+      </body>
     </html>
   );
 }
