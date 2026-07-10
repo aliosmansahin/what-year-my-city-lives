@@ -1,5 +1,6 @@
 "use client";
 
+import cities from "@/data/cities/tr.json";
 import { createContext, ReactNode, useContext, useState } from "react";
 import CitySelector from "../components/CitySelector";
 
@@ -14,6 +15,7 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
     const [showDialog, setShowDialog] = useState<boolean>(true);
     const [selectedCity1, setSelectedCity1] = useState<string | null>(null);
     const [selectedCity2, setSelectedCity2] = useState<string | null>(null);
+    const [yearDifference, setYearDifference] = useState(10);
 
     const openAddDataDialog = () => {
         setShowDialog(true);
@@ -27,6 +29,36 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
         let temp = selectedCity2?.toString() ?? null;
         setSelectedCity2(selectedCity1);
         setSelectedCity1(temp);
+    }
+
+    const generateExampleSentence = () => {
+        const city1 = cities.find(
+            option => option.id.toLowerCase() === selectedCity1
+        );
+        const city2 = cities.find(
+            option => option.id.toLowerCase() === selectedCity2
+        );
+
+        if (city1 && city2) {
+            if (city1.id == city2.id)
+                return "Select different cities";
+
+            return `${city2.name} lives ${yearDifference} year(s) earlier than ${city1.name}.`;
+        }
+        else {
+            return "Select two cities.";
+        }
+    }
+
+    const checkSendable = () => {
+        const city1 = cities.find(
+            option => option.id.toLowerCase() === selectedCity1
+        );
+        const city2 = cities.find(
+            option => option.id.toLowerCase() === selectedCity2
+        );
+
+        return (city1 && city2 && city1.id != city2.id);
     }
 
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
@@ -63,21 +95,21 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                         </div>
                         <div className="border-b border-gray-800"></div>
                         <div className="p-1 flex justify-center items-center">
-                            <button className="bg-blue-500 px-3 py-1 rounded-md hover:bg-blue-700 hover:cursor-pointer duration-300" onClick={() => swapCities()}>Swap Cities</button>
+                            <button disabled={!checkSendable()} className="bg-blue-500 px-3 py-1 rounded-md hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default" onClick={() => swapCities()}>Swap Cities</button>
                         </div>
                         <div className="border-b border-gray-800"></div>
-                        <div className="p-1">
-                            <span>Year Difference</span>
-                            <input type="range" min="1" max="100" value="50" id="year-difference-range-input"></input>
+                        <div className="p-1 flex justify-center items-center">
+                            <div className="grow">Year Difference: {yearDifference}</div>
+                            <div className="grow"><input className="w-full" type="range" min="1" max="25" value={yearDifference} onChange={(e) => setYearDifference(parseInt(e.target.value))} id="year-difference-range-input"></input></div>
                         </div>
                         <div className="border-b border-gray-800"></div>
                         <div className="p-1">
                             <span>Example Sentence</span>
-                            <p className="text-center">sdasdasdaskdlşak</p>
+                            <p className={`text-center ${checkSendable() ? "" : "italic"}`}>{generateExampleSentence()}</p>
                         </div>
                     </section>
                     <section className="grow flex justify-center items-center">
-                        <button className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300">Add Data</button>
+                        <button disabled={!checkSendable()} className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default">Add Data</button>
                     </section>
                 </div>
             </div>
