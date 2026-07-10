@@ -1,0 +1,407 @@
+[
+    {
+        "id": "tr_01",
+        "country": "TR",
+        "name": "Adana"
+    },
+    {
+        "id": "tr_02",
+        "country": "TR",
+        "name": "Adıyaman"
+    },
+    {
+        "id": "tr_03",
+        "country": "TR",
+        "name": "Afyonkarahisar"
+    },
+    {
+        "id": "tr_04",
+        "country": "TR",
+        "name": "Ağrı"
+    },
+    {
+        "id": "tr_05",
+        "country": "TR",
+        "name": "Amasya"
+    },
+    {
+        "id": "tr_06",
+        "country": "TR",
+        "name": "Ankara"
+    },
+    {
+        "id": "tr_07",
+        "country": "TR",
+        "name": "Antalya"
+    },
+    {
+        "id": "tr_08",
+        "country": "TR",
+        "name": "Artvin"
+    },
+    {
+        "id": "tr_09",
+        "country": "TR",
+        "name": "Aydın"
+    },
+    {
+        "id": "tr_10",
+        "country": "TR",
+        "name": "Balıkesir"
+    },
+    {
+        "id": "tr_11",
+        "country": "TR",
+        "name": "Bilecik"
+    },
+    {
+        "id": "tr_12",
+        "country": "TR",
+        "name": "Bingöl"
+    },
+    {
+        "id": "tr_13",
+        "country": "TR",
+        "name": "Bitlis"
+    },
+    {
+        "id": "tr_14",
+        "country": "TR",
+        "name": "Bolu"
+    },
+    {
+        "id": "tr_15",
+        "country": "TR",
+        "name": "Burdur"
+    },
+    {
+        "id": "tr_16",
+        "country": "TR",
+        "name": "Bursa"
+    },
+    {
+        "id": "tr_17",
+        "country": "TR",
+        "name": "Çanakkale"
+    },
+    {
+        "id": "tr_18",
+        "country": "TR",
+        "name": "Çankırı"
+    },
+    {
+        "id": "tr_19",
+        "country": "TR",
+        "name": "Çorum"
+    },
+    {
+        "id": "tr_20",
+        "country": "TR",
+        "name": "Denizli"
+    },
+    {
+        "id": "tr_21",
+        "country": "TR",
+        "name": "Diyarbakür"
+    },
+    {
+        "id": "tr_22",
+        "country": "TR",
+        "name": "Edirne"
+    },
+    {
+        "id": "tr_23",
+        "country": "TR",
+        "name": "Elazığ"
+    },
+    {
+        "id": "tr_24",
+        "country": "TR",
+        "name": "Erzincan"
+    },
+    {
+        "id": "tr_25",
+        "country": "TR",
+        "name": "Erzurum"
+    },
+    {
+        "id": "tr_26",
+        "country": "TR",
+        "name": "Eskişehir"
+    },
+    {
+        "id": "tr_27",
+        "country": "TR",
+        "name": "Gaziantep"
+    },
+    {
+        "id": "tr_28",
+        "country": "TR",
+        "name": "Giresun"
+    },
+    {
+        "id": "tr_29",
+        "country": "TR",
+        "name": "Gümüşhane"
+    },
+    {
+        "id": "tr_30",
+        "country": "TR",
+        "name": "Hakkari"
+    },
+    {
+        "id": "tr_31",
+        "country": "TR",
+        "name": "Hatay"
+    },
+    {
+        "id": "tr_32",
+        "country": "TR",
+        "name": "Isparta"
+    },
+    {
+        "id": "tr_33",
+        "country": "TR",
+        "name": "Mersin"
+    },
+    {
+        "id": "tr_34",
+        "country": "TR",
+        "name": "İstanbul"
+    },
+    {
+        "id": "tr_35",
+        "country": "TR",
+        "name": "İzmir"
+    },
+    {
+        "id": "tr_36",
+        "country": "TR",
+        "name": "Kars"
+    },
+    {
+        "id": "tr_37",
+        "country": "TR",
+        "name": "Kastamonu"
+    },
+    {
+        "id": "tr_38",
+        "country": "TR",
+        "name": "Kayseri"
+    },
+    {
+        "id": "tr_39",
+        "country": "TR",
+        "name": "Kırklareli"
+    },
+    {
+        "id": "tr_40",
+        "country": "TR",
+        "name": "Kırşehir"
+    },
+    {
+        "id": "tr_41",
+        "country": "TR",
+        "name": "Kocaeli"
+    },
+    {
+        "id": "tr_42",
+        "country": "TR",
+        "name": "Konya"
+    },
+    {
+        "id": "tr_43",
+        "country": "TR",
+        "name": "Kütahya"
+    },
+    {
+        "id": "tr_44",
+        "country": "TR",
+        "name": "Malatya"
+    },
+    {
+        "id": "tr_45",
+        "country": "TR",
+        "name": "Manisa"
+    },
+    {
+        "id": "tr_46",
+        "country": "TR",
+        "name": "Kahramanmaraş"
+    },
+    {
+        "id": "tr_47",
+        "country": "TR",
+        "name": "Mardin"
+    },
+    {
+        "id": "tr_48",
+        "country": "TR",
+        "name": "Muğla"
+    },
+    {
+        "id": "tr_49",
+        "country": "TR",
+        "name": "Muş"
+    },
+    {
+        "id": "tr_50",
+        "country": "TR",
+        "name": "Nevşehir"
+    },
+    {
+        "id": "tr_51",
+        "country": "TR",
+        "name": "Niğde"
+    },
+    {
+        "id": "tr_52",
+        "country": "TR",
+        "name": "Ordu"
+    },
+    {
+        "id": "tr_53",
+        "country": "TR",
+        "name": "Rize"
+    },
+    {
+        "id": "tr_54",
+        "country": "TR",
+        "name": "Sakarya"
+    },
+    {
+        "id": "tr_55",
+        "country": "TR",
+        "name": "Samsun"
+    },
+    {
+        "id": "tr_56",
+        "country": "TR",
+        "name": "Siirt"
+    },
+    {
+        "id": "tr_57",
+        "country": "TR",
+        "name": "Sinop"
+    },
+    {
+        "id": "tr_58",
+        "country": "TR",
+        "name": "Sivas"
+    },
+    {
+        "id": "tr_59",
+        "country": "TR",
+        "name": "Tekirdağ"
+    },
+    {
+        "id": "tr_60",
+        "country": "TR",
+        "name": "Tokat"
+    },
+    {
+        "id": "tr_61",
+        "country": "TR",
+        "name": "Trabzon"
+    },
+    {
+        "id": "tr_62",
+        "country": "TR",
+        "name": "Tunceli"
+    },
+    {
+        "id": "tr_63",
+        "country": "TR",
+        "name": "Şanlıurfa"
+    },
+    {
+        "id": "tr_64",
+        "country": "TR",
+        "name": "Uşak"
+    },
+    {
+        "id": "tr_65",
+        "country": "TR",
+        "name": "Van"
+    },
+    {
+        "id": "tr_66",
+        "country": "TR",
+        "name": "Yozgat"
+    },
+    {
+        "id": "tr_67",
+        "country": "TR",
+        "name": "Zonguldak"
+    },
+    {
+        "id": "tr_68",
+        "country": "TR",
+        "name": "Aksaray"
+    },
+    {
+        "id": "tr_69",
+        "country": "TR",
+        "name": "Bayburt"
+    },
+    {
+        "id": "tr_70",
+        "country": "TR",
+        "name": "Karaman"
+    },
+    {
+        "id": "tr_71",
+        "country": "TR",
+        "name": "Kırıkkale"
+    },
+    {
+        "id": "tr_72",
+        "country": "TR",
+        "name": "Batman"
+    },
+    {
+        "id": "tr_73",
+        "country": "TR",
+        "name": "Şırnak"
+    },
+    {
+        "id": "tr_74",
+        "country": "TR",
+        "name": "Bartın"
+    },
+    {
+        "id": "tr_75",
+        "country": "TR",
+        "name": "Ardahan"
+    },
+    {
+        "id": "tr_76",
+        "country": "TR",
+        "name": "Iğdır"
+    },
+    {
+        "id": "tr_77",
+        "country": "TR",
+        "name": "Yalova"
+    },
+    {
+        "id": "tr_78",
+        "country": "TR",
+        "name": "Karabük"
+    },
+    {
+        "id": "tr_79",
+        "country": "TR",
+        "name": "Kilis"
+    },
+    {
+        "id": "tr_80",
+        "country": "TR",
+        "name": "Osmaniye"
+    },
+    {
+        "id": "tr_81",
+        "country": "TR",
+        "name": "Düzce"
+    }
+]
