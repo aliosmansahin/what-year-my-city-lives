@@ -61,6 +61,13 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
         return (city1 && city2 && city1.id != city2.id);
     }
 
+    const sendData = async () => {
+        await fetch("/api/add-data", {
+            method: "POST",
+            body: JSON.stringify({ city1: selectedCity1, city2: selectedCity2, yearDifference })
+        });
+    }
+
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
         {children}
         {showDialog && <div className="fixed inset-0">
@@ -109,7 +116,7 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                         </div>
                     </section>
                     <section className="grow flex justify-center items-center">
-                        <button disabled={!checkSendable()} className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default">Add Data</button>
+                        <button disabled={!checkSendable()} onClick={() => sendData()} className="bg-blue-500 px-3 py-1 rounded-md grow m-2 hover:bg-blue-700 hover:cursor-pointer duration-300 disabled:hover:bg-gray-500 disabled:bg-gray-500 disabled:hover:cursor-default">Add Data</button>
                     </section>
                 </div>
             </div>
