@@ -12,7 +12,7 @@ export type AddDataContextType = {
 const AddDataContext = createContext<AddDataContextType | null>(null);
 
 export function AddDataProvider({ children }: { children: ReactNode }) {
-    const [showDialog, setShowDialog] = useState<boolean>(true);
+    const [showDialog, setShowDialog] = useState<boolean>(false);
     const [selectedCity1, setSelectedCity1] = useState<string | null>(null);
     const [selectedCity2, setSelectedCity2] = useState<string | null>(null);
     const [yearDifference, setYearDifference] = useState(10);
