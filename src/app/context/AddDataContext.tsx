@@ -24,10 +24,10 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
     }
 
     const swapCities = () => {
-
+        let temp = selectedCity2?.toString() ?? null;
+        setSelectedCity2(selectedCity1);
+        setSelectedCity1(temp);
     }
-
-    console.log(selectedCity1, selectedCity2);
 
     return <AddDataContext.Provider value={{ openAddDataDialog, closeAddDataDialog }}>
         {children}
@@ -53,12 +53,12 @@ export function AddDataProvider({ children }: { children: ReactNode }) {
                         <div className="flex grow gap-3 mt-3">
                             <div className="grow flex flex-col items-center">
                                 <span className="mb-3">City 1</span>
-                                <CitySelector id="city1" onCitySelection={(newCity) => setSelectedCity1(newCity)} />
+                                <CitySelector id="city1" selectedCity={selectedCity1} onCitySelection={(newCity) => setSelectedCity1(newCity)} />
                             </div>
                             <div className="border-r border-gray-800"></div>
                             <div className="grow flex flex-col items-center">
                                 <span className="mb-3">City 2</span>
-                                <CitySelector id="city2" onCitySelection={(newCity) => setSelectedCity2(newCity)} />
+                                <CitySelector id="city2" selectedCity={selectedCity2} onCitySelection={(newCity) => setSelectedCity2(newCity)} />
                             </div>
                         </div>
                         <div className="border-b border-gray-800"></div>
