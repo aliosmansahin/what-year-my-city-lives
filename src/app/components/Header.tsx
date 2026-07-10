@@ -2,7 +2,14 @@ import Link from "next/link"
 
 function Header() {
     return (
-        <header><Link href={"/"}><h1>WhatYearMyCityLives</h1></Link></header>
+        <div className="border-b">
+            <header className="sm:min-w-160 sm:w-2/5 not-sm:w-full flex justify-between items-center m-auto h-15 *:hover:text-blue-300 *:duration-300 *:hover:cursor-pointer">
+                <Link href={"/"}>
+                    <h1 className="text-xl">WhatYearMyCityLives</h1>
+                </Link>
+                <button className="p-3">Add Data</button>
+            </header>
+        </div>
     )
 }
 
