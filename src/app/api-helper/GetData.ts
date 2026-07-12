@@ -8,6 +8,7 @@ export default async function GetData() {
 
     const cityScores: Record<string, number> = {};
     const cityVotes: Record<string, number> = {};
+    const totalVotesOfCities: Record<string, number> = {};
 
     snapshot.docs.forEach((item) => {
         const data = item.data();
@@ -20,10 +21,12 @@ export default async function GetData() {
         /* CityA */
         cityScores[cityA] = (cityScores[cityA] || 0) + avgDiff;
         cityVotes[cityA] = (cityVotes[cityA] || 0) + 1;
+        totalVotesOfCities[cityA] = (totalVotesOfCities[cityA] || 0) + data.totalVotes;
 
         /* CityB */
         cityScores[cityB] = (cityScores[cityB] || 0) - avgDiff;
         cityVotes[cityB] = (cityVotes[cityB] || 0) + 1;
+        totalVotesOfCities[cityB] = (totalVotesOfCities[cityB] || 0) + data.totalVotes;
     });
 
     const cities = Object.keys(cityScores);
@@ -43,11 +46,11 @@ export default async function GetData() {
 
     const currentYear = (new Date()).getFullYear();
 
-    const cityYears: Record<string, number> = {};
+    const results: Record<string, { year: number, votes: number }> = {};
     cities.forEach(city => {
         const deviation = cityScoreResults[city] - countryAvg;
-        cityYears[city] = Math.round(currentYear + deviation);
+        results[city] = { year: Math.round(currentYear + deviation), votes: totalVotesOfCities[city] };
     });
 
-    return cityYears;
+    return results;
 }
