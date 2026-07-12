@@ -22,11 +22,13 @@ export default function RootLayout({
     >
       <body className="">
         <AddDataProvider>
-          <Header />
-          <Container>
-            {children}
-          </Container>
-          <Footer />
+          <div className="flex flex-col h-lvh">
+            <Header />
+            <Container>
+              {children}
+            </Container>
+            <Footer />
+          </div>
         </AddDataProvider>
       </body>
     </html>
