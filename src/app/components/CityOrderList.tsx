@@ -29,8 +29,8 @@ async function CityOrderList() {
         <div>
             <h2>Order by Data</h2>
             <table className="w-full *:text-center">
-                <thead className="border-b border-b-gray-600"><tr><th>City</th><th>Year</th></tr></thead>
-                <tbody>{sorted.map((city) => <tr key={city[0]} ><td>{getCityNameFromId(city[0])}</td><td>{city[1]}</td></tr>)}</tbody>
+                <thead className="border-b border-b-gray-600 text-xl *:*:py-2"><tr><th>City</th><th>Year</th></tr></thead>
+                <tbody className="*:*:py-2 *:not-last:border-b *:not-last:border-b-gray-700">{sorted.map((city) => <tr key={city[0]} ><td>{getCityNameFromId(city[0])}</td><td>{city[1]}</td></tr>)}</tbody>
             </table>
         </div>
     )
