@@ -2,7 +2,7 @@ import { ReactNode } from "react"
 
 function Container({ children }: { children: ReactNode }) {
     return (
-        <main>{children}</main>
+        <main className="sm:min-w-160 sm:w-2/5 not-sm:w-full m-auto">{children}</main>
     )
 }
 
