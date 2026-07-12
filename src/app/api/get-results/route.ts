@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
     try {
         const results: Record<string, { year: number, votes: number }> = await GetData();
         if (Object.keys(results).length === 0)
-            return NextResponse.json({ message: "no-data" }, { status: 200 });
+            return NextResponse.json({ message: "no-data", success: true, results }, { status: 200 });
 
         return NextResponse.json({
             success: true,

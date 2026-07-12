@@ -1,9 +1,14 @@
 import { db } from "../firebase/admin";
 
 export default async function GetData() {
+    const date = new Date();
+
+    const currentYear = date.getFullYear();
+    const currentMonth = date.getMonth() + 1;
+
     const snapshot = await db.collectionGroup('months')
-        .where('year', '==', 2026)
-        .where('month', '==', 7)
+        .where('year', '==', currentYear)
+        .where('month', '==', currentMonth)
         .get();
 
     const cityScores: Record<string, number> = {};
@@ -43,8 +48,6 @@ export default async function GetData() {
     });
 
     const countryAvg = totaScoreResults / cities.length;
-
-    const currentYear = (new Date()).getFullYear();
 
     const results: Record<string, { year: number, votes: number }> = {};
     cities.forEach(city => {
