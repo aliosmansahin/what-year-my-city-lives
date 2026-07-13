@@ -12,6 +12,12 @@ function MonthSelector({ selectedMonth, onChange }: MonthSelectorProps) {
     const currentYear = now.getFullYear();
     const currentMonth = now.getMonth() + 1;
 
+    const currentMonthStr = String(currentMonth).padStart(2, '0');
+    const currentMonthId = `${currentYear}_${currentMonthStr}`;
+
+    if (selectedMonth === "")
+        selectedMonth = currentMonthId;
+
     const generateMonths = () => {
         const options = [];
         const monthNames = [

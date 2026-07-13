@@ -1,14 +1,30 @@
 import { db } from "../firebase/admin";
 
-export default async function GetData() {
+export default async function GetData({ monthId }: { monthId?: string | null }) {
+    const startPeriod = "2026_07";
+
+    /* If there is a month requested, get month and year from them */
+    const [yearStr, monthStr] = monthId?.split("_") ?? [null, null];
+    const requestedYear = Number(yearStr);
+    const requestedMonth = Number(monthStr);
+
     const date = new Date();
 
     const currentYear = date.getFullYear();
     const currentMonth = date.getMonth() + 1;
 
+    const currentMonthStr = String(currentMonth).padStart(2, '0');
+    const currentPeriod = `${String(currentYear)}_${currentMonthStr}`;
+
+    const searchYear = requestedYear || currentYear;
+    const searchMonth = requestedMonth || currentMonth;
+
+    if (monthId && !(monthId >= startPeriod && monthId <= currentPeriod))
+        throw "not-found";
+
     const snapshot = await db.collectionGroup('months')
-        .where('year', '==', currentYear)
-        .where('month', '==', currentMonth)
+        .where('year', '==', searchYear)
+        .where('month', '==', searchMonth)
         .get();
 
     const cityScores: Record<string, number> = {};
