@@ -3,19 +3,49 @@
 import cities from "@/data/cities/tr.json";
 import { useState } from "react";
 
+enum OrderMode {
+    City,
+    Year,
+    Votes,
+}
+
 export default function CityPanel({ entries, message, success = false }: { entries: [string, { year: number, votes: number }][], message?: string, success?: boolean }) {
     const [search, setSearch] = useState("");
+    const [orderMode, setOrderMode] = useState<OrderMode>(OrderMode.City);
+    const [orderType, setOrderType] = useState<"desc" | "asc">("asc");
 
     const getCityNameFromId = (id: string) => {
         return cities.find(city => city.id === id)?.name;
     }
 
-    const filtered = entries
+    let filtered = entries
         .filter((item) => {
             const cityName = getCityNameFromId(item[0])?.toLowerCase();
             return cityName?.includes(search.toLowerCase());
-        })
-        .sort((a, b) => a[0].localeCompare(b[0]));
+        });
+
+    switch (orderMode) {
+        case OrderMode.City:
+            filtered = filtered.sort((a, b) => orderType === "asc" ? a[0].localeCompare(b[0]) : b[0].localeCompare(a[0]));
+            break;
+        case OrderMode.Year:
+            filtered = filtered.sort((a, b) => orderType === "asc" ? b[1].year - a[1].year : a[1].year - b[1].year);
+            break;
+        case OrderMode.Votes:
+            filtered = filtered.sort((a, b) => orderType === "asc" ? b[1].votes - a[1].votes : a[1].votes - b[1].votes);
+            break;
+    }
+
+    const columnNames = ["City", "Year", "Votes"];
+
+    const updateOrder = (index: number) => {
+        const clickedCurrent = index === orderMode;
+
+        setOrderMode(index as OrderMode);
+
+        if (clickedCurrent)
+            setOrderType(orderType === "asc" ? "desc" : "asc");
+    }
 
     return (
         <div>
@@ -26,7 +56,24 @@ export default function CityPanel({ entries, message, success = false }: { entri
                 Data Load Error
             </div> :
                 <table className="w-full *:text-center">
-                    <thead className="border-b border-b-gray-600 text-xl *:*:py-2"><tr><th>City</th><th>Year</th><th>Votes</th></tr></thead>
+                    <thead className="border-b border-b-gray-600 text-xl *:*:py-2">
+                        <tr>{columnNames.map((col, index) =>
+                            <th key={col}>
+                                <div className="flex justify-center items-center gap-1 hover:text-blue-400 hover:cursor-pointer duration-200" onClick={() => updateOrder(index)}>
+                                    {orderMode === index && (orderType === "asc" ? (
+                                        <svg fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-3.5 h-3.5">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    ) : (
+                                        <svg fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-3.5 h-3.5">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+                                        </svg>
+                                    ))}
+                                    <span>{col}</span>
+                                </div>
+                            </th>)}
+                        </tr>
+                    </thead>
                     <tbody className="*:*:py-2 *:not-last:border-b *:not-last:border-b-gray-700 [&>tr]:hover:bg-gray-900 [&>tr]:duration-200">{filtered.map((city) => <tr key={city[0]} ><td>{getCityNameFromId(city[0])}</td><td>{city[1].year}</td><td>{city[1].votes}</td></tr>)}</tbody>
                 </table>}
         </div>
