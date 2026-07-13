@@ -2,6 +2,7 @@
 
 import cities from "@/data/cities/tr.json";
 import { useState } from "react";
+import MonthSelector from "./MonthSelector";
 
 enum OrderMode {
     City,
@@ -49,7 +50,14 @@ export default function CityPanel({ entries, message, success = false }: { entri
 
     return (
         <div>
-            <div className="flex justify-between p-3 border-b border-b-gray-600"><span><input type="text" placeholder="Search for city..." className="px-3 rounded-2xl focus:outline-0 border border-gray-500" onChange={(e) => setSearch(e.target.value)} /></span><div><p>This Month</p></div></div>
+            <div className="flex justify-between gap-2 p-3 border-b border-b-gray-600">
+                <span className="max-w-50">
+                    <input type="text" placeholder="Search for city..." className="w-full px-3 rounded-2xl focus:outline-0 border border-gray-500" onChange={(e) => setSearch(e.target.value)} />
+                </span>
+                <span className="max-w-50">
+                    <MonthSelector onChange={() => { }} selectedMonth="2026_07" />
+                </span>
+            </div>
             {message === "no-data" ? <div className="p-3 text-center">
                 No Data
             </div> : !success ? <div className="p-3 text-center">
