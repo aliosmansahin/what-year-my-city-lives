@@ -45,7 +45,7 @@ export default function CityPanel({ entries, message, success = false }: { entri
     }
 
     const [messageState, setMessageState] = useState(message);
-    // const [entriesState, setEntriesState] = useState(entries);
+    const [entriesState, setEntriesState] = useState(entries);
     const [filteredState, setFilteredState] = useState(sortAndFilterResults(entries));
     const [successState, setSuccessState] = useState(success);
 
@@ -60,9 +60,9 @@ export default function CityPanel({ entries, message, success = false }: { entri
         if (data.success) {
             var results: Record<string, { year: number, votes: number }> = data.results;
 
-            entries = Object.entries(results);
+            setEntriesState(Object.entries(results));
 
-            setFilteredState(sortAndFilterResults(entries));
+            setFilteredState(sortAndFilterResults(entriesState));
         }
 
         setMessageState(data.message);
@@ -70,7 +70,7 @@ export default function CityPanel({ entries, message, success = false }: { entri
     }
 
     useEffect(() => {
-        setFilteredState(sortAndFilterResults(entries));
+        setFilteredState(sortAndFilterResults(entriesState));
     }, [search]);
 
     useEffect(() => {
@@ -106,9 +106,9 @@ export default function CityPanel({ entries, message, success = false }: { entri
         if (data.success) {
             var results: Record<string, { year: number, votes: number }> = data.results;
 
-            entries = Object.entries(results);
+            setEntriesState(Object.entries(results));
 
-            setFilteredState(sortAndFilterResults(entries));
+            setFilteredState(sortAndFilterResults(entriesState));
         }
 
         setMessageState(data.message);
